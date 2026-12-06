@@ -1,0 +1,185 @@
+:root {
+  --azul-escuro: #0b2a5b;
+  --azul-medio: #1d4ed8;
+  --branco-neve: #fafafa;
+  --cinza-texto: #4b5563;
+  --borda: #e3e8ef;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: var(--branco-neve);
+  color: var(--cinza-texto);
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  padding: 64px 0 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--borda);
+}
+
+.nome-site {
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--azul-medio);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.cabecalho h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: var(--azul-escuro);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.curso {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: var(--azul-escuro);
+  font-weight: 500;
+}
+
+.autor {
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: var(--cinza-texto);
+}
+
+/* ---------- Lista de aulas ---------- */
+.titulo-secao {
+  margin: 48px 0 24px;
+  font-size: 1.5rem;
+  color: var(--azul-escuro);
+}
+
+.lista-aulas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 64px;
+}
+
+.lista-aulas li {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: surgir 0.5s ease forwards;
+}
+
+/* Efeito cascata: cada aula aparece um pouco depois da anterior */
+.lista-aulas li:nth-child(1)  { animation-delay: 0.05s; }
+.lista-aulas li:nth-child(2)  { animation-delay: 0.12s; }
+.lista-aulas li:nth-child(3)  { animation-delay: 0.19s; }
+.lista-aulas li:nth-child(4)  { animation-delay: 0.26s; }
+.lista-aulas li:nth-child(5)  { animation-delay: 0.33s; }
+.lista-aulas li:nth-child(6)  { animation-delay: 0.40s; }
+.lista-aulas li:nth-child(7)  { animation-delay: 0.47s; }
+.lista-aulas li:nth-child(8)  { animation-delay: 0.54s; }
+.lista-aulas li:nth-child(9)  { animation-delay: 0.61s; }
+.lista-aulas li:nth-child(10) { animation-delay: 0.68s; }
+
+@keyframes surgir {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aula {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(11, 42, 91, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.aula:hover,
+.aula:focus-visible {
+  transform: translateX(6px);
+  border-color: var(--azul-medio);
+  box-shadow: 0 8px 20px rgba(11, 42, 91, 0.10);
+  outline: none;
+}
+
+.numero {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--azul-escuro);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.rotulo {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--azul-medio);
+  font-weight: 600;
+}
+
+.nome {
+  font-size: 1.1rem;
+  color: var(--azul-escuro);
+  font-weight: 600;
+}
+
+.seta {
+  font-size: 1.3rem;
+  color: var(--azul-medio);
+  transition: transform 0.2s ease;
+}
+
+.aula:hover .seta {
+  transform: translateX(4px);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  text-align: center;
+  padding: 28px 24px;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--borda);
+}
+
+@media (max-width: 480px) {
+  .cabecalho { padding: 48px 0 32px; }
+  .aula { padding: 14px 16px; gap: 14px; }
+  .numero { width: 42px; height: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lista-aulas li { animation: none; opacity: 1; transform: none; }
+}

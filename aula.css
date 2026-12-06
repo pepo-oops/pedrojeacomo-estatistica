@@ -1,0 +1,94 @@
+/* Estilos extras da página de aula (usa as variáveis do style.css) */
+
+.cabecalho-aula {
+  padding: 40px 0 32px;
+  text-align: left;
+}
+
+.voltar {
+  display: inline-block;
+  margin-bottom: 28px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--azul-medio);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.voltar:hover {
+  transform: translateX(-4px);
+}
+
+.rotulo-aula {
+  margin-top: 4px;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--cinza-texto);
+}
+
+.cabecalho-aula h1 {
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+
+.cabecalho-aula .curso {
+  font-size: 1rem;
+}
+
+/* Vídeo responsivo 16:9 */
+.video-secao {
+  margin: 40px 0 32px;
+}
+
+.video-caixa {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--azul-escuro);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(11, 42, 91, 0.15);
+}
+
+.video-caixa iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Botões de navegação */
+.navegacao-aulas {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 64px;
+}
+
+.botao-nav {
+  padding: 12px 20px;
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  color: var(--azul-escuro);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(11, 42, 91, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.botao-nav:hover,
+.botao-nav:focus-visible {
+  border-color: var(--azul-medio);
+  box-shadow: 0 8px 20px rgba(11, 42, 91, 0.10);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+@media (max-width: 480px) {
+  .navegacao-aulas { flex-direction: column; }
+  .botao-nav { text-align: center; }
+}
